@@ -10,7 +10,7 @@ export default function Navbar() {
   const [showNotifications, setShowNotifications] = useState(false);
 
   return (
-    <nav className="w-full bg-white relative shadow-sm">
+    <nav className=" left-0 w-full z-50 bg-white shadow-sm">
       <div className="max-w-7xl mx-auto px-8 py-4 flex justify-between items-center">
 
         {/* LEFT */}
@@ -21,7 +21,7 @@ export default function Navbar() {
 
         {/* CENTER MENU (Desktop) */}
         <div className="hidden md:flex items-center space-x-10">
-          <Link href="/" className="text-gray-800 text-sm hover:text-black">Home</Link>
+          <Link href="/Dashboard" className="text-gray-800 text-sm hover:text-black">Home</Link>
           <Link href="/feedbacks" className="text-gray-800 text-sm hover:text-black">Feedbacks</Link>
 
           <Link href="/newfeedback" className="bg-black text-white px-6 py-2 rounded-md text-sm hover:bg-gray-900">

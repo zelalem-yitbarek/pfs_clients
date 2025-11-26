@@ -4,9 +4,18 @@ import { useState } from "react";
 import Image from "next/image";
 import Navbar from "../components/NavBar";
 import Footer from "../components/Footer";
+import { toast } from "@/hooks/use-toast";
+import { useRouter } from "next/navigation";
+import { useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
+import { authApi } from "@/lib/api/auth";
+
 
 export default function FeedbackFormPage() {
   const [activeTab, setActiveTab] = useState<"org" | "emp">("org");
+  const router = useRouter()
+  const [documents,setDocuments] = useState<File[]>([])
+
+  
 
   return (
     <>
@@ -54,6 +63,9 @@ export default function FeedbackFormPage() {
    ORGANIZATION FORM
 --------------------------------------------------------- */
 function OrganizationForm() {
+  const [contactPhone, setContactPhone] = useState(false);
+  const [contactEmail, setContactEmail] = useState(false);
+
   return (
     <form className="mt-6 space-y-6">
 
@@ -73,15 +85,15 @@ function OrganizationForm() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
           <label className="block text-sm font-medium mb-1">Select Date</label>
-          <select className="w-full border rounded-md px-3 py-2 text-sm">
-            <option>Date</option>
-          </select>
+          <input type="date" className="w-full border rounded-md px-3 py-2 text-sm" />
         </div>
 
         <div>
           <label className="block text-sm font-medium mb-1">Select Type</label>
           <select className="w-full border rounded-md px-3 py-2 text-sm">
             <option>Comment</option>
+            <option>Compliance</option>
+            <option>Recommendations</option>
           </select>
         </div>
       </div>
@@ -119,15 +131,55 @@ function OrganizationForm() {
         </div>
       </div>
 
-      {/* CONTACT PREFERENCE */}
+      {/* CONTACT METHOD — DYNAMIC */}
       <div>
         <label className="block text-sm font-medium mb-1">
           Preferred Contact Method
         </label>
-        <div className="flex gap-4 text-sm">
-          <Checkbox label="By Phone" />
-          <Checkbox label="By Email" />
+
+        <div className="flex flex-wrap gap-4 text-sm">
+          <label className="flex items-center gap-2 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={contactPhone}
+              onChange={(e) => setContactPhone(e.target.checked)}
+              className="w-4 h-4"
+            />
+            By Phone
+          </label>
+
+          <label className="flex items-center gap-2 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={contactEmail}
+              onChange={(e) => setContactEmail(e.target.checked)}
+              className="w-4 h-4"
+            />
+            By Email
+          </label>
         </div>
+
+        {contactPhone && (
+          <div className="mt-3">
+            <label className="block text-sm font-medium mb-1">Phone Number</label>
+            <input
+              type="text"
+              placeholder="Enter your phone number"
+              className="w-full border rounded-md px-3 py-2 text-sm"
+            />
+          </div>
+        )}
+
+        {contactEmail && (
+          <div className="mt-3">
+            <label className="block text-sm font-medium mb-1">Email Address</label>
+            <input
+              type="email"
+              placeholder="Enter your email address"
+              className="w-full border rounded-md px-3 py-2 text-sm"
+            />
+          </div>
+        )}
       </div>
 
       {/* UPLOAD PROOF */}
@@ -152,14 +204,18 @@ function OrganizationForm() {
           Submit
         </button>
       </div>
+
     </form>
   );
 }
 
 /* ---------------------------------------------------------
-   EMPLOYEE FORM (MATCHES YOUR UPLOADED DESIGN)
+   EMPLOYEE FORM (UPDATED TOO)
 --------------------------------------------------------- */
 function EmployeeForm() {
+  const [contactPhone, setContactPhone] = useState(false);
+  const [contactEmail, setContactEmail] = useState(false);
+
   return (
     <form className="mt-6 space-y-6">
 
@@ -190,7 +246,6 @@ function EmployeeForm() {
       {/* ROW 5 */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <Select label="Date of Issue" option="Select Date" />
-
         <div>
           <label className="block text-sm font-medium mb-1">Severity Issue</label>
           <div className="flex flex-wrap gap-4 text-sm">
@@ -230,15 +285,53 @@ function EmployeeForm() {
         </div>
       </div>
 
-      {/* CONTACT METHOD */}
+      {/* CONTACT METHOD — DYNAMIC */}
       <div>
-        <label className="block text-sm font-medium mb-1">
-          Preferred Contact Method
-        </label>
-        <div className="flex gap-4 text-sm">
-          <Checkbox label="By Phone" />
-          <Checkbox label="By Email" />
+        <label className="block text-sm font-medium mb-1">Preferred Contact Method</label>
+
+        <div className="flex flex-wrap gap-4 text-sm">
+          <label className="flex items-center gap-2 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={contactPhone}
+              onChange={(e) => setContactPhone(e.target.checked)}
+              className="w-4 h-4"
+            />
+            By Phone
+          </label>
+
+          <label className="flex items-center gap-2 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={contactEmail}
+              onChange={(e) => setContactEmail(e.target.checked)}
+              className="w-4 h-4"
+            />
+            By Email
+          </label>
         </div>
+
+        {contactPhone && (
+          <div className="mt-3">
+            <label className="block text-sm font-medium mb-1">Phone Number</label>
+            <input
+              type="text"
+              placeholder="Enter your phone number"
+              className="w-full border rounded-md px-3 py-2 text-sm"
+            />
+          </div>
+        )}
+
+        {contactEmail && (
+          <div className="mt-3">
+            <label className="block text-sm font-medium mb-1">Email Address</label>
+            <input
+              type="email"
+              placeholder="Enter your email address"
+              className="w-full border rounded-md px-3 py-2 text-sm"
+            />
+          </div>
+        )}
       </div>
 
       {/* UPLOAD PROOF */}

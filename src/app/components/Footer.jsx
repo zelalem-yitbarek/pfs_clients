@@ -5,7 +5,7 @@ import whitelogo from "../../../public/white-logo.png"
 
 export default function Footer() {
   return (
-    <footer className="bg-black text-white px-8 py-6">
+    <footer className="bg-black text-white px-8 py-6 mt-5">
       <div className="flex flex-col md:flex-row justify-between items-center border-b border-gray-500 pb-4">
         {/* Left Section */}
         <div className="flex flex-col items-start">

@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Calendar, Clock } from "lucide-react";
+import { Calendar, Clock, Search } from "lucide-react"; 
 import Navbar from "../components/NavBar";
 import Footer from "../components/Footer";
 
@@ -25,8 +25,7 @@ export default function FeedbackPage() {
     {
       id: "FB002",
       title: "Loan Service issue",
-      message:
-        "Your Feedback is on review, please wait until we give you any response.",
+      message: "Your Feedback is on review, please wait until we give you any response.",
       status: "Pending",
       date: "Nov 12 2025",
       time: "4:00pm",
@@ -34,8 +33,7 @@ export default function FeedbackPage() {
     {
       id: "FB003",
       title: "Loan Service issue",
-      message:
-        "Your Feedback is rejected by the admin yesterday from the main office.",
+      message: "Your Feedback is rejected by the admin yesterday from the main office.",
       status: "Rejected",
       date: "Nov 12 2025",
       time: "4:00pm",
@@ -51,8 +49,7 @@ export default function FeedbackPage() {
     {
       id: "FB005",
       title: "Loan Service issue",
-      message:
-        "Your Feedback is on review, please wait until we give you any response.",
+      message: "Your Feedback is on review, please wait until we give you any response.",
       status: "Pending",
       date: "Nov 12 2025",
       time: "4:00pm",
@@ -60,8 +57,7 @@ export default function FeedbackPage() {
     {
       id: "FB006",
       title: "Loan Service issue",
-      message:
-        "Your Feedback is rejected by the admin yesterday from the main office.",
+      message: "Your Feedback is rejected by the admin yesterday from the main office.",
       status: "Rejected",
       date: "Nov 12 2025",
       time: "4:00pm",
@@ -69,17 +65,20 @@ export default function FeedbackPage() {
   ];
 
   const filteredFeedbacks =
-    activeTab === "All"
-      ? feedbacks
-      : feedbacks.filter((f) => f.status === tabStatusMap[activeTab]);
+  activeTab === "All"
+    ? feedbacks
+    : feedbacks.filter((f) => f.status === tabStatusMap[activeTab as keyof typeof tabStatusMap]);
+
 
   return (
     <>
       <Navbar />
       <div className="p-6 bg-gray-50 min-h-screen">
+
         {/* Tabs and Search */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 gap-4">
-          {/* Centered Tabs */}
+
+          {/* Tabs */}
           <div className="flex-1 flex justify-center">
             <div className="flex gap-8 pb-2">
               {["All", "In Review", "Accepted", "Rejected"].map((tab) => (
@@ -105,7 +104,7 @@ export default function FeedbackPage() {
               placeholder="Search Here"
               className="w-full border border-gray-300 rounded-md px-4 py-2 text-sm outline-none focus:ring-1 focus:ring-orange-400"
             />
-            <span className="absolute right-3 top-2.5 text-gray-400">🔍</span>
+            <Search className="absolute right-3 top-2.5 w-4 h-4 text-gray-400" />
           </div>
         </div>
 

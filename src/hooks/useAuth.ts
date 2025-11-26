@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { AxiosError } from "axios";
-import { authApi } from "@/lib/auth";
+import { authApi } from "@/lib/api/auth";
 import { Toast} from "../app/components/ui/toast"; // ✅ FIXED missing import
 
 

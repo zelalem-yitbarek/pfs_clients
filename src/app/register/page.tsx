@@ -2,46 +2,87 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { User, Phone, Lock, Eye, EyeOff } from "lucide-react";
-import Navbar from "@/app/components/NavBar";
+import { User, Phone, Lock, Eye, EyeOff, Loader2 } from "lucide-react";
+import NavBar from "./NavBar";
 import Footer from "@/app/components/Footer";
+import { authApi } from "@/lib/api/auth";
+import { toast } from "@/hooks/use-toast";
 
 export default function SignupPage() {
-  const [loading, setLoading] = useState(false);
-  const [showPopup, setShowPopup] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const router = useRouter();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [fullName, setFullName] = useState("");
+  const [phoneNumber, setPhoneNumber] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  const handlePasswordConfirmation = (value: string) => {
+    setConfirmPassword(value);
+    if (value.trim() !== password) {
+      setError("Passwords do not match");
+    } else {
+      setError("");
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
 
-    // simulate dummy signup
-    setTimeout(() => {
+    if (password !== confirmPassword) {
+      toast({
+        title: "Password Error",
+        description: "Passwords do not match!",
+        variant: "destructive",
+      });
       setLoading(false);
-      setShowPopup(true);
+      return;
+    }
 
-      setTimeout(() => {
-        setShowPopup(false);
-        router.push("/login");
-      }, 1500);
-    }, 1500);
+    const formData = new FormData();
+    formData.append("fullName", fullName);
+    formData.append("phoneNumber", phoneNumber);
+    formData.append("password", password);
+
+    try {
+      await authApi.register(formData);
+
+      toast({
+        title: "Registration Successful!",
+        description: "Redirecting to login page...",
+        variant: "default",
+      });
+
+      setLoading(false);
+      router.push("/login");
+    } catch (error: any) {
+      setLoading(false);
+      toast({
+        title: "Registration Failed",
+        description: error.response?.data?.message || "Something went wrong.",
+        variant: "destructive",
+      });
+    }
   };
 
   return (
     <>
-      <Navbar />
+      <NavBar />
 
       <div className="flex justify-center items-center min-h-screen bg-gray-50">
         <div className="bg-white shadow-lg rounded-2xl p-8 w-96">
           <h1 className="text-2xl font-semibold text-center mb-2">
-            Are you new to this
+            Are you new to this?
           </h1>
           <p className="text-center text-gray-600 mb-6">
             Are you new to the platform? Please register here
           </p>
 
+          {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Full Name */}
             <div className="relative">
@@ -49,7 +90,9 @@ export default function SignupPage() {
               <input
                 type="text"
                 placeholder="Full Name"
-                className="w-full border rounded-lg pl-10 pr-3 py-2 focus:outline-none focus:ring focus:ring-black/20"
+                className="w-full border rounded-lg pl-10 pr-3 py-2"
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
                 required
               />
             </div>
@@ -60,9 +103,9 @@ export default function SignupPage() {
               <input
                 type="tel"
                 placeholder="+251 9XXXXXXXX"
-                className="w-full border rounded-lg pl-10 pr-3 py-2 focus:outline-none focus:ring focus:ring-black/20"
-                pattern="\+2519\d{8}"
-                title="Enter a valid Ethiopian phone number starting with +2519"
+                className="w-full border rounded-lg pl-10 pr-3 py-2"
+                value={phoneNumber}
+                onChange={(e) => setPhoneNumber(e.target.value)}
                 required
               />
             </div>
@@ -73,19 +116,17 @@ export default function SignupPage() {
               <input
                 type={showPassword ? "text" : "password"}
                 placeholder="Password"
-                className="w-full border rounded-lg pl-10 pr-10 py-2 focus:outline-none focus:ring focus:ring-black/20"
+                className="w-full border rounded-lg pl-10 pr-10 py-2"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
                 required
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute top-3 right-3 text-gray-500 hover:text-black"
+                className="absolute top-3 right-3"
               >
-                {showPassword ? (
-                  <EyeOff className="w-5 h-5" />
-                ) : (
-                  <Eye className="w-5 h-5" />
-                )}
+                {showPassword ? <EyeOff /> : <Eye />}
               </button>
             </div>
 
@@ -95,21 +136,18 @@ export default function SignupPage() {
               <input
                 type={showConfirmPassword ? "text" : "password"}
                 placeholder="Confirm Password"
-                className="w-full border rounded-lg pl-10 pr-10 py-2 focus:outline-none focus:ring focus:ring-black/20"
+                className="w-full border rounded-lg pl-10 pr-10 py-2"
+                value={confirmPassword}
+                onChange={(e) => handlePasswordConfirmation(e.target.value)}
                 required
               />
+              {error && <p className="text-red-700 text-sm">{error}</p>}
               <button
                 type="button"
-                onClick={() =>
-                  setShowConfirmPassword(!showConfirmPassword)
-                }
-                className="absolute top-3 right-3 text-gray-500 hover:text-black"
+                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                className="absolute top-3 right-3"
               >
-                {showConfirmPassword ? (
-                  <EyeOff className="w-5 h-5" />
-                ) : (
-                  <Eye className="w-5 h-5" />
-                )}
+                {showConfirmPassword ? <EyeOff /> : <Eye />}
               </button>
             </div>
 
@@ -117,14 +155,10 @@ export default function SignupPage() {
             <button
               type="submit"
               disabled={loading}
-              className={`w-full bg-black text-white py-2 rounded-lg font-semibold flex justify-center items-center gap-2 transition ${
-                loading ? "opacity-80 cursor-not-allowed" : "hover:bg-gray-800"
-              }`}
+              className="w-full bg-black text-white py-2 rounded-lg font-semibold flex items-center justify-center gap-2"
             >
-              {loading && (
-                <span className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
-              )}
-              {loading ? "Signing up..." : "Signup"}
+              {loading && <Loader2 className="animate-spin w-4 h-4" />}
+              {loading ? "Signing Up..." : "Signup"}
             </button>
           </form>
 
@@ -136,17 +170,6 @@ export default function SignupPage() {
           </p>
         </div>
       </div>
-
-      {/* ✅ Success Popup */}
-      {showPopup && (
-        <div className="fixed inset-0 bg-black/40 flex justify-center items-center">
-          <div className="bg-white p-6 rounded-xl shadow-xl text-center">
-            <h2 className="text-xl font-semibold text-green-600">
-              Registered successfully!
-            </h2>
-          </div>
-        </div>
-      )}
 
       <Footer />
     </>

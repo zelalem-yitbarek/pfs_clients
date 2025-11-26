@@ -1,13 +1,10 @@
 'use client'
 import React, { useState } from 'react'
 import { useForm as useReactHookForm } from 'react-hook-form'
-import { Button } from '../components/ui/button'
-import { Input } from "../components/ui/input"
-import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card"
 import { useAuth } from '@/hooks/useAuth'
 import { Toast } from '../components/ui/toast'
-import Navbar from '@/app/components/NavBar'
-import Fotter from '@/app/components/Footer'
+import NavBar from './NavBar'
+import Footer from '@/app/components/Footer'
 import { Phone, EyeOff, Eye, Lock } from 'lucide-react'
 import type { AxiosError } from "axios"
 
@@ -42,9 +39,7 @@ const Page = () => {
 
   const handleSubmit = async (values: LoginFormValues) => {
     login(values, {
-      onSuccess: () => {
-        // Success handled in useAuth hook
-      },
+      onSuccess: () => {},
       onError: (error) => {
         const message = getErrorMessage(error)
         Toast({
@@ -58,17 +53,19 @@ const Page = () => {
 
   return (
     <>
-      <Navbar />
+      <NavBar />
+
       <div className="flex items-center justify-center min-h-screen bg-gray">
         <div className="bg-white shadow-md rounded-xl p-8 w-[380px] text-center border border-gray-200">
+          
           <h2 className="text-2xl font-semibold mb-2">Welcome Back</h2>
           <p className="text-gray-600 text-sm mb-6">
             You have been missed, please login to access
           </p>
 
-          {/* ✔ FIXED: react-hook-form submission */}
+          {/* FORM */}
           <form onSubmit={form.handleSubmit(handleSubmit)}>
-            
+
             {/* PHONE NUMBER */}
             <div className="flex items-center border border-gray-300 rounded-md mb-4 px-3">
               <Phone className="text-gray-400 mr-2 w-4 h-4" />
@@ -85,12 +82,14 @@ const Page = () => {
             {/* PASSWORD */}
             <div className="flex items-center border border-gray-300 rounded-md mb-2 px-3">
               <Lock className="text-gray-400 mr-2 w-4 h-4" />
+
               <input
                 {...form.register("password")}
                 type={showPassword ? "text" : "password"}
                 placeholder="Password"
                 className="w-full py-2 outline-none text-sm"
               />
+
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
@@ -121,13 +120,15 @@ const Page = () => {
 
           <p className="text-xs text-gray-600">
             Don’t have an account?{" "}
-            <a href="#" className="text-amber-600 hover:underline">
+            <a href="/register" className="text-amber-600 hover:underline">
               Register
             </a>
           </p>
+
         </div>
       </div>
-      <Fotter />
+
+      <Footer />
     </>
   )
 }

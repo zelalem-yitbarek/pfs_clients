@@ -1,84 +1,134 @@
 "use client";
 
-import { Calendar, Clock } from "lucide-react";
+import { FaCalendarAlt, FaClock } from "react-icons/fa";
+import Link from "next/link";
 
-const feedbacks = [
-  {
-    id: "FB001",
-    title: "Loan Service issue",
-    status: "Resolved",
-    color: "bg-green-100 text-green-700",
-    message: "Your feedback has been resolved yesterday at 4:00pm.",
-    date: "Nov 12 2025",
-    time: "4:00pm",
-  },
-  {
-    id: "FB002",
-    title: "Loan Service issue",
-    status: "Pending",
-    color: "bg-yellow-100 text-yellow-700",
-    message:
-      "Your feedback is under review. Please wait until we give you any response.",
-    date: "Nov 12 2025",
-    time: "4:00pm",
-  },
-  {
-    id: "FB003",
-    title: "Loan Service issue",
-    status: "Rejected",
-    color: "bg-red-100 text-red-700",
-    message:
-      "Your feedback was rejected by the admin yesterday from the main office.",
-    date: "Nov 12 2025",
-    time: "4:00pm",
-  },
-];
+export default function Dashboard() {
+  const updates = [
+    {
+      id: "FB001",
+      title: "Loan Service issue",
+      status: "Resolved",
+      statusColor: "text-green-600",
+      description:
+        "Your Feedback has been resolved yesterday at 4:00pm.",
+      date: "Nov 12 2025",
+      time: "4:00pm",
+    },
+    {
+      id: "FB002",
+      title: "Loan Service issue",
+      status: "Resolved",
+      statusColor: "text-green-600",
+      description:
+        "Your Feedback has been resolved yesterday at 4:00pm.",
+      date: "Nov 12 2025",
+      time: "4:00pm",
+    },
+    {
+      id: "FB003",
+      title: "Loan Service issue",
+      status: "Resolved",
+      statusColor: "text-green-600",
+      description:
+        "Your Feedback has been resolved yesterday at 4:00pm.",
+      date: "Nov 12 2025",
+      time: "4:00pm",
+    },
+  ];
 
-export default function RecentUpdates() {
+  const announcements = [
+    {
+      title: "New branch opened around Arat Kilo Branch",
+      date: "Tue Nov 12 2025",
+      description:
+        "A new branch is opened around Arat Kilo and it's our 115th branch. Fully functional and ready to serve 24/7.",
+    },
+    {
+      title: "New branch opened around Arat Kilo Branch",
+      date: "Tue Nov 12 2025",
+      description:
+        "A new branch is opened around Arat Kilo and it's our 115th branch. Fully functional and ready to serve 24/7.",
+    },
+  ];
+
   return (
-    <section className="mt-8 px-6">
-      <div className="flex items-center justify-between mb-4">
-        <h2 className="text-2xl font-semibold text-gray-800">Recent Updates</h2>
-        <button className="text-sm text-gray-500 hover:text-indigo-600">
-          see all
-        </button>
+    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-8 px-4 lg:px-10">
+      {/* ================= LEFT SECTION — Recent Updates ================= */}
+      <div className="lg:col-span-2">
+        <div className="flex justify-between items-center mb-4">
+          <h2 className="text-xl font-semibold">Recent Updates</h2>
+          <Link href='/feedbacks'><span className="text-sm text-gray-500 cursor-pointer">see all</span></Link>
+        </div>
+
+        {/* Main container card */}
+        <div className="bg-white rounded-xl shadow p-6 border border-gray-200">
+          {updates.map((item, i) => (
+            <div key={i}>
+              {/* Single update row */}
+              <div className="py-5">
+                {/* Top Row: ID + STATUS RIGHT */}
+                <div className="flex justify-between items-center">
+                  <span className="text-sm font-medium text-gray-600">
+                    {item.id}
+                  </span>
+
+                  <span
+                    className={`text-sm font-medium bg-green-100 px-3 py-1 rounded-full ${item.statusColor}`}
+                  >
+                    {item.status}
+                  </span>
+                </div>
+
+                {/* Title */}
+                <h3 className="text-lg font-semibold ">{item.title}</h3>
+
+                {/* Description */}
+                <p className="text-gray-600 text-sm mt-1">
+                  {item.description}
+                </p>
+
+                {/* Date / Time row */}
+                <div className="flex items-center gap-6 mt-4 text-sm text-gray-600">
+                  <div className="flex items-center gap-2">
+                    <FaCalendarAlt size={14} />
+                    {item.date}
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <FaClock size={14} />
+                    {item.time}
+                  </div>
+                </div>
+              </div>
+
+              {/* Divider except last item */}
+              {i !== updates.length - 1 && (
+                <div className="border-b border-gray-200"></div>
+              )}
+            </div>
+          ))}
+        </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {feedbacks.map((item) => (
-          <div
-            key={item.id}
-            className="bg-red-50 border border-gray-200 rounded-2xl shadow-sm p-5 hover:shadow-md transition-all"
-          >
-            <p className="text-sm text-gray-500">{item.id}</p>
+      {/* ================= RIGHT SECTION — Announcements ================= */}
+      <div>
+        <h2 className="text-xl font-semibold mb-4">Announcements</h2>
 
-            {/* Title and Status aligned in one line */}
-            <div className="flex items-center justify-between mt-1">
-              <h3 className="text-lg font-semibold text-gray-800">
-                {item.title}
-              </h3>
-              <span
-                className={`px-3 py-0.5 rounded-full text-xs font-medium ${item.color}`}
-              >
-                {item.status}
-              </span>
+        {/* Mobile: horizontal scroll */}
+        <div className="flex lg:flex-col gap-4 overflow-x-auto pb-3 scrollbar-hide">
+          {announcements.map((a, i) => (
+            <div
+              key={i}
+              className="bg-green-100 p-5 rounded-xl min-w-[85%] lg:min-w-full"
+            >
+              <h3 className="font-semibold text-lg">{a.title}</h3>
+              <p className="text-xs text-gray-500 mt-1">{a.date}</p>
+              <p className="text-sm text-gray-700 mt-2">{a.description}</p>
             </div>
-
-            <p className="text-gray-600 text-sm mt-2">{item.message}</p>
-
-            <div className="flex items-center gap-4 mt-4 text-gray-500 text-sm">
-              <div className="flex items-center gap-1">
-                <Calendar size={14} />
-                <span>{item.date}</span>
-              </div>
-              <div className="flex items-center gap-1">
-                <Clock size={14} />
-                <span>{item.time}</span>
-              </div>
-            </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
-    </section>
+    </div>
   );
 }
