@@ -7,7 +7,7 @@ import Herosection from './index/Herosection'
 import Counter from './index/counter'
 import HowItWorks from './index/HowItWork'
 import Clients from './index/Clients'
-import Footer from './components/Footer'
+import Footer from '../components/Footer'
 
 const page = () => {
   return (

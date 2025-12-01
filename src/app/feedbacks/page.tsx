@@ -1,8 +1,8 @@
 "use client";
 import { useState } from "react";
 import { Calendar, Clock, Search } from "lucide-react"; 
-import Navbar from "../components/NavBar";
-import Footer from "../components/Footer";
+import Navbar from "../../components/NavBar";
+import Footer from "../../components/Footer";
 
 export default function FeedbackPage() {
   const [activeTab, setActiveTab] = useState("All");

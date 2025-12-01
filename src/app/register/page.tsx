@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { User, Phone, Lock, Eye, EyeOff, Loader2 } from "lucide-react";
 import NavBar from "./NavBar";
-import Footer from "@/app/components/Footer";
+import Footer from "@/components/Footer";
 import { authApi } from "@/lib/api/auth";
 import { toast } from "@/hooks/use-toast";
 

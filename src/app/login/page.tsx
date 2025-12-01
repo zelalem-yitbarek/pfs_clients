@@ -2,9 +2,9 @@
 import React, { useState } from 'react'
 import { useForm as useReactHookForm } from 'react-hook-form'
 import { useAuth } from '@/hooks/useAuth'
-import { Toast } from '../components/ui/toast'
+import { Toast } from '../../components/ui/toast'
 import NavBar from './NavBar'
-import Footer from '@/app/components/Footer'
+import Footer from '@/components/Footer'
 import { Phone, EyeOff, Eye, Lock } from 'lucide-react'
 import type { AxiosError } from "axios"
 

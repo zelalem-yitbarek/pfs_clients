@@ -3,8 +3,8 @@
 import { useState } from "react";
 import Image from "next/image";
 import zemenbank from "../../../public/Zemen.png";
-import Navbar from "../components/NavBar";
-import Footer from "../components/Footer";
+import Navbar from "../../components/NavBar";
+import Footer from "../../components/Footer";
 import { Mic, Square } from "lucide-react";
 
 export default function FeedbackForm() {

@@ -1,7 +1,7 @@
 import { FaFacebookF, FaLinkedinIn, FaInstagram } from "react-icons/fa";
 import { FaTelegramPlane } from "react-icons/fa";
 import Image from "next/image";
-import whitelogo from "../../../public/white-logo.png"
+import whitelogo from "../../public/white-logo.png"
 
 export default function Footer() {
   return (
